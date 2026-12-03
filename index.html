@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas Oluwapelumi</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@500;700;900&family=Playfair+Display:ital,wght@1,600&display=swap');
+
+        :root {
+            --gold-light: #fff8d6;
+            --gold: #d4af37;
+            --gold-dark: #997a00;
+            --red-dark: #3a0000;
+            --red-light: #8a0000;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: radial-gradient(circle at center, var(--red-light) 0%, var(--red-dark) 100%);
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        #snow-canvas {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .santa-container {
+            position: fixed;
+            top: 5%;
+            left: -400px;
+            width: 350px;
+            z-index: 10;
+            animation: flySanta 15s linear infinite;
+            pointer-events: none;
+        }
+        
+        .santa-container svg {
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 15px 25px rgba(0,0,0,0.8)) drop-shadow(0 0 15px rgba(255,215,0,0.4));
+        }
+
+        @keyframes flySanta {
+            0% { transform: translateX(0) translateY(0) rotate(3deg); }
+            50% { transform: translateX(150vw) translateY(-40px) rotate(-3deg); }
+            100% { transform: translateX(300vw) translateY(0) rotate(3deg); }
+        }
+
+        .falling-item {
+            position: fixed;
+            z-index: 9;
+            animation: dropItem linear forwards;
+            pointer-events: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes dropItem {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        header {
+            text-align: center;
+            z-index: 2;
+            margin-top: 50px;
+            padding: 0 20px;
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4.5rem;
+            color: var(--gold-light);
+            text-shadow: 0 0 20px var(--gold), 0 0 40px var(--gold-dark);
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        p.subtitle {
+            font-size: 1.1rem;
+            color: #ffd;
+            font-weight: 500;
+            max-width: 600px;
+            margin: 0 auto;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.8);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 30px;
+            max-width: 950px;
+            width: 90%;
+            margin: 60px 0 100px 0;
+            z-index: 2;
+        }
+
+        .ornament-wrapper {
+            perspective: 1000px;
+            aspect-ratio: 1 / 1;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .ornament-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            width: 2px;
+            height: 25px;
+            background: linear-gradient(to bottom, transparent, var(--gold-light));
+            transform: translateX(-50%);
+            z-index: 5;
+        }
+
+        .ornament {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-radius: 50%; 
+        }
+
+        .ornament.open {
+            transform: rotateY(180deg) scale(1.05);
+        }
+
+        .ornament-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 15px;
+            box-shadow: 
+                inset -15px -15px 30px rgba(0,0,0,0.6),
+                inset 15px 15px 30px rgba(255,255,255,0.4),
+                0 15px 25px rgba(0,0,0,0.7);
+            border: 3px solid var(--gold);
+        }
+
+        .ornament-front {
+            background: radial-gradient(circle at 30% 30%, #ff3333, var(--red-dark));
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            color: var(--gold-light);
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+        }
+
+        .ornament-back {
+            background: radial-gradient(circle at 30% 30%, #fff8d6, #d4af37);
+            transform: rotateY(180deg);
+            color: var(--red-dark);
+            border: 3px solid #fff;
+            box-shadow: 
+                inset 0 0 20px rgba(153, 122, 0, 0.5),
+                0 15px 25px rgba(0,0,0,0.7);
+        }
+
+        .ornament-back .emoji {
+            font-size: 1.5rem;
+            margin-bottom: 2px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+
+        .ornament-back .message {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 0.75rem;
+            font-weight: 600;
+            line-height: 1.2;
+            color: var(--red-dark);
+            padding: 0 5px;
+        }
+
+        .ornament-back .divider {
+            width: 40%;
+            height: 1px;
+            background: var(--red-dark);
+            margin: 4px 0;
+            opacity: 0.5;
+        }
+
+        .locked .ornament-front {
+            background: radial-gradient(circle at 30% 30%, #333, #111);
+            color: #666;
+            border-color: #444;
+            text-shadow: none;
+        }
+        
+        .locked .ornament-front::after {
+            content: '🔒';
+            font-size: 1.5rem;
+            margin-top: 5px;
+        }
+
+        .locked .ornament-back {
+            background: radial-gradient(circle at 30% 30%, #333, #111);
+            border-color: #444;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+        }
+
+        .locked .ornament-back .message {
+            color: #888;
+        }
+
+        .sparkle {
+            position: absolute;
+            background: var(--gold-light);
+            border-radius: 50%;
+            pointer-events: none;
+            box-shadow: 0 0 10px var(--gold), 0 0 20px var(--gold);
+            animation: sparkleAnim 0.8s ease-out forwards;
+        }
+
+        @keyframes sparkleAnim {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 3rem; }
+            .calendar-grid { grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 15px; }
+            .ornament-front { font-size: 2.5rem; }
+            .santa-container { width: 200px; }
+            .ornament-back .message { font-size: 0.7rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="snow-canvas"></canvas>
+
+    <div class="santa-container">
+        <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 450 250 C 470 200, 500 220, 520 250 C 530 260, 540 250, 550 230 C 570 210, 600 230, 600 260 L 590 280 L 560 280 C 540 300, 500 300, 480 280 Z" fill="#8B4513"/>
+            <path d="M 600 230 C 620 180, 650 200, 670 230 C 680 240, 690 230, 700 210 C 720 190, 740 210, 740 240 L 730 260 L 700 260 C 680 280, 640 280, 620 260 Z" fill="#8B4513"/>
+            <path d="M 740 210 C 760 160, 790 180, 800 210" stroke="#8B4513" stroke-width="10" fill="none"/>
+            <path d="M 100 300 Q 150 350, 300 350 L 450 350 Q 500 350, 500 300 L 480 250 L 200 250 Q 120 250, 100 300 Z" fill="#D32F2F"/>
+            <path d="M 100 300 Q 150 350, 300 350 L 450 350 Q 500 350, 500 300 L 480 250 L 200 250 Q 120 250, 100 300 Z" stroke="#FFD700" stroke-width="8" fill="none"/>
+            <path d="M 80 350 Q 100 380, 200 380 L 500 380 Q 550 380, 550 350" stroke="#FFD700" stroke-width="12" fill="none" stroke-linecap="round"/>
+            <path d="M 120 320 L 120 350" stroke="#FFD700" stroke-width="8"/>
+            <path d="M 400 320 L 400 350" stroke="#FFD700" stroke-width="8"/>
+            <circle cx="280" cy="190" r="30" fill="#FFE0B2"/> 
+            <path d="M 250 190 Q 280 120, 310 190 Z" fill="#D32F2F"/> 
+            <circle cx="310" cy="150" r="10" fill="white"/> 
+            <path d="M 240 200 Q 280 240, 320 200 L 300 250 L 250 250 Z" fill="#D32F2F"/> 
+            <path d="M 320 210 Q 360 190, 380 220" stroke="#FFE0B2" stroke-width="10" fill="none" stroke-linecap="round"/> 
+            <path d="M 370 220 Q 450 240, 550 260" stroke="#8B4513" stroke-width="3" fill="none"/>
+        </svg>
+    </div>
+
+    <header>
+        <h1>Merry Christmas, Oluwapelumi</h1>
+        <p class="subtitle">Since you missed the first 3 days, I had to code a magical one just for you. Tap the ornaments.</p>
+    </header>
+
+    <div class="calendar-grid" id="calendar"></div>
+
+    <script>
+        // --- 1. Magical Falling Snow ---
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let snowflakes = [];
+
+        function initSnow() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            snowflakes = [];
+            for (let i = 0; i < 150; i++) {
+                snowflakes.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    radius: Math.random() * 3 + 1,
+                    density: Math.random() * 20,
+                    speed: Math.random() * 1 + 0.5,
+                    opacity: Math.random() * 0.5 + 0.3,
+                    sway: Math.random() * 2 - 1
+                });
+            }
+        }
+
+        function drawSnow() {
+            ctx.clearRect(0, 0, width, height);
+            ctx.fillStyle = "white";
+            ctx.beginPath();
+            for (let i = 0; i < snowflakes.length; i++) {
+                let f = snowflakes[i];
+                ctx.moveTo(f.x, f.y);
+                ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2, true);
+                f.y += f.speed;
+                f.x += Math.sin(f.y / 50) * f.sway * 0.5;
+                if (f.y > height) {
+                    f.y = -10;
+                    f.x = Math.random() * width;
+                }
+            }
+            ctx.fillStyle = "rgba(255, 255, 255, 0.8)";
+            ctx.fill();
+            requestAnimationFrame(drawSnow);
+        }
+
+        window.addEventListener('resize', initSnow);
+        initSnow();
+        drawSnow();
+
+        // --- 2. Falling Gifts AND Trees ---
+        const fallingItems = ['🎁', '🎄', '🎀', '✨'];
+        setInterval(() => {
+            const item = document.createElement('div');
+            item.classList.add('falling-item');
+            const chosenEmoji = fallingItems[Math.floor(Math.random() * fallingItems.length)];
+            item.innerText = chosenEmoji;
+            item.style.fontSize = `${Math.random() * 20 + 20}px`; 
+            item.style.left = `${Math.random() * 90 + 5}vw`; 
+            item.style.top = '-10vh';
+            item.style.animationDuration = `${Math.random() * 3 + 3}s`;
+            item.style.textShadow = '0 0 10px rgba(255,255,255,0.8), 0 0 20px rgba(255,215,0,0.6)';
+            document.body.appendChild(item);
+            setTimeout(() => item.remove(), 6000);
+        }, 500);
+
+        // --- 3. Generate Calendar Ornaments (With Date Logic) ---
+        const calendar = document.getElementById('calendar');
+        
+        // 24 Custom Messages
+               // 24 Custom Messages (Perfect Mix of Advent + Gen Z Vibes)
+        const customMessages = {
+            1: { emoji: "🎄", text: "Merry early Christmas! You missed this day, but I got you." },
+            2: { emoji: "🍫", text: "See? A software dev is way better than a box of chocolates." },
+            3: { emoji: "😎", text: "You owe me a date for this level of coding effort. No running!" },
+            4: { emoji: "❄️", text: "Day 4 unlocked. Hope you're having a stress-free day and not fighting Lagos traffic." },
+            5: { emoji: "🎶", text: "Vibe check: Drop the one song you've been playing on repeat this week." },
+            6: { emoji: "🍿", text: "Cinema debate: Sweet popcorn or salted? Choose carefully, this matters." },
+            7: { emoji: "☕", text: "Be honest, are you a coffee person or a tea person?" },
+            8: { emoji: "✨", text: "Just a random reminder to drink water today. Don't let December stress you." },
+            9: { emoji: "🛍️", text: "Are you an online shopper or a 'walk around the mall' type of person?" },
+            10: { emoji: "😴", text: "Rate your energy today 1-10. I'm currently at a 4 and craving my bed." },
+            11: { emoji: "🍕", text: "If you had to eat one food for a whole week, what's the vibe? Jollof? Pasta?" },
+            12: { emoji: "🎬", text: "We are halfway there! What's the last show or movie you actually binge-watched?" },
+            13: { emoji: "🌧️", text: "Lagos weather is acting up. Hope you're indoors and staying dry." },
+            14: { emoji: "🔥", text: "Two weeks to go! The anticipation is building." },
+            15: { emoji: "🎁", text: "If you had to pick a Christmas gift right now, what's the first thing that comes to mind?" },
+            16: { emoji: "📸", text: "Aesthetic check: Are you the type to take pictures everywhere we go?" },
+            17: { emoji: "🍔", text: "Serious question. Amala or Jollof? No diplomatic answers allowed." },
+            18: { emoji: "🎧", text: "Drop your favorite podcast or YouTuber right now. I need new content." },
+            19: { emoji: "🎉", text: "One week to Christmas. What's the holiday plan? Traveling or just chilling?" },
+            20: { emoji: "🍷", text: "Since December is about to be loud, are you a lounge person or a quiet dinner person?" },
+            21: { emoji: "☃️", text: "Almost there! Are you done with your Christmas shopping or are you a last-minute shopper?" },
+            22: { emoji: "🎄", text: "Just a few days left. The vibes are getting real." },
+            23: { emoji: "🔔", text: "Christmas Eve tomorrow! You better be ready to rest and eat well." },
+            24: { emoji: "🎅🏾", text: "MERRY CHRISTMAS! You've unlocked everything. Let's make that hangout happen. 😉" }
+        };
+        // Get today's date to determine how many doors to unlock
+        // Note: You can change `today` to 24 to test and see all messages right now!
+        const today = new Date().getDate(); 
+        // const today = 24; // UNCOMMENT THIS LINE TO TEST ALL DOORS OPEN
+
+        for (let i = 1; i <= 24; i++) {
+            // If the door number is greater than today's date, it stays locked
+            const isLocked = i > today; 
+            
+            const wrapper = document.createElement('div');
+            wrapper.classList.add('ornament-wrapper');
+            if (isLocked) wrapper.classList.add('locked');
+
+            wrapper.innerHTML = `
+                <div class="ornament">
+                    <div class="ornament-face ornament-front">
+                        ${i}
+                    </div>
+                    <div class="ornament-face ornament-back">
+                        ${isLocked ? 
+                            `<span class="emoji">🔒</span><div class="divider"></div><span class="message">Patience...<br>Come back on Dec ${i}</span>` : 
+                            `<span class="emoji">${customMessages[i].emoji}</span><div class="divider"></div><span class="message">${customMessages[i].text}</span>`
+                        }
+                    </div>
+                </div>
+            `;
+
+            wrapper.addEventListener('click', (e) => {
+                const ornament = wrapper.querySelector('.ornament');
+                
+                if (!ornament.classList.contains('open') && !isLocked) {
+                    ornament.classList.add('open');
+                    
+                    const rect = wrapper.getBoundingClientRect();
+                    const centerX = rect.left + rect.width / 2;
+                    const centerY = rect.top + rect.height / 2;
+
+                    for (let s = 0; s < 25; s++) {
+                        const sparkle = document.createElement('div');
+                        sparkle.classList.add('sparkle');
+                        
+                        const size = Math.random() * 6 + 4;
+                        sparkle.style.width = `${size}px`;
+                        sparkle.style.height = `${size}px`;
+                        
+                        sparkle.style.left = `${centerX}px`;
+                        sparkle.style.top = `${centerY}px`;
+                        
+                        const angle = Math.random() * Math.PI * 2;
+                        const distance = Math.random() * 150 + 40;
+                        
+                        sparkle.style.setProperty('--tx', `${Math.cos(angle) * distance}px`);
+                        sparkle.style.setProperty('--ty', `${Math.sin(angle) * distance}px`);
+                        
+                        document.body.appendChild(sparkle);
+                        setTimeout(() => sparkle.remove(), 800);
+                    }
+                }
+            });
+
+            calendar.appendChild(wrapper);
+        }
+    </script>
+</body>
+</html>

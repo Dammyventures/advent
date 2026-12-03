@@ -19,6 +19,7 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
@@ -146,6 +147,7 @@
             transform: rotateY(180deg) scale(1.05);
         }
 
+        /* THE MAGIC FIX: Padding, overflow, and box-sizing */
         .ornament-face {
             position: absolute;
             width: 100%;
@@ -157,7 +159,9 @@
             justify-content: center;
             align-items: center;
             text-align: center;
-            padding: 15px;
+            padding: 18%; /* Keeps text away from the edges */
+            box-sizing: border-box;
+            overflow: hidden; /* Stops text from spilling out */
             box-shadow: 
                 inset -15px -15px 30px rgba(0,0,0,0.6),
                 inset 15px 15px 30px rgba(255,255,255,0.4),
@@ -184,7 +188,7 @@
         }
 
         .ornament-back .emoji {
-            font-size: 1.5rem;
+            font-size: clamp(1.2rem, 4vw, 1.8rem);
             margin-bottom: 2px;
             filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
         }
@@ -192,18 +196,18 @@
         .ornament-back .message {
             font-family: 'Playfair Display', serif;
             font-style: italic;
-            font-size: 0.75rem;
+            font-size: clamp(0.6rem, 2.5vw, 0.8rem); /* Responsive font size */
             font-weight: 600;
             line-height: 1.2;
             color: var(--red-dark);
-            padding: 0 5px;
+            padding: 0;
         }
 
         .ornament-back .divider {
-            width: 40%;
+            width: 35%;
             height: 1px;
             background: var(--red-dark);
-            margin: 4px 0;
+            margin: 4% 0;
             opacity: 0.5;
         }
 
@@ -249,7 +253,6 @@
             .calendar-grid { grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 15px; }
             .ornament-front { font-size: 2.5rem; }
             .santa-container { width: 200px; }
-            .ornament-back .message { font-size: 0.7rem; }
         }
     </style>
 </head>
@@ -351,11 +354,10 @@
         const calendar = document.getElementById('calendar');
         
         // 24 Custom Messages
-               // 24 Custom Messages (Perfect Mix of Advent + Gen Z Vibes)
         const customMessages = {
             1: { emoji: "🎄", text: "Merry early Christmas! You missed this day, but I got you." },
             2: { emoji: "🍫", text: "See? A software dev is way better than a box of chocolates." },
-            3: { emoji: "😎", text: "You owe me a date for this level of coding effort. No running!" },
+            3: { emoji: "😎", text: "You owe me a date for this coding effort. No running!" }, // Shortened slightly
             4: { emoji: "❄️", text: "Day 4 unlocked. Hope you're having a stress-free day and not fighting Lagos traffic." },
             5: { emoji: "🎶", text: "Vibe check: Drop the one song you've been playing on repeat this week." },
             6: { emoji: "🍿", text: "Cinema debate: Sweet popcorn or salted? Choose carefully, this matters." },
@@ -378,8 +380,8 @@
             23: { emoji: "🔔", text: "Christmas Eve tomorrow! You better be ready to rest and eat well." },
             24: { emoji: "🎅🏾", text: "MERRY CHRISTMAS! You've unlocked everything. Let's make that hangout happen. 😉" }
         };
+
         // Get today's date to determine how many doors to unlock
-        // Note: You can change `today` to 24 to test and see all messages right now!
         const today = new Date().getDate(); 
         // const today = 24; // UNCOMMENT THIS LINE TO TEST ALL DOORS OPEN
 

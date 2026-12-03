@@ -354,33 +354,33 @@
         const calendar = document.getElementById('calendar');
         
         // 24 Custom Messages
-        const customMessages = {
-            1: { emoji: "🎄", text: "Merry early Christmas! You missed this day, but I got you." },
-            2: { emoji: "🍫", text: "See? A software dev is way better than a box of chocolates." },
-            3: { emoji: "😎", text: "You owe me a date for this coding effort. No running!" }, // Shortened slightly
-            4: { emoji: "❄️", text: "Day 4 unlocked. Hope you're having a stress-free day and not fighting Lagos traffic." },
-            5: { emoji: "🎶", text: "Vibe check: Drop the one song you've been playing on repeat this week." },
-            6: { emoji: "🍿", text: "Cinema debate: Sweet popcorn or salted? Choose carefully, this matters." },
-            7: { emoji: "☕", text: "Be honest, are you a coffee person or a tea person?" },
-            8: { emoji: "✨", text: "Just a random reminder to drink water today. Don't let December stress you." },
-            9: { emoji: "🛍️", text: "Are you an online shopper or a 'walk around the mall' type of person?" },
-            10: { emoji: "😴", text: "Rate your energy today 1-10. I'm currently at a 4 and craving my bed." },
-            11: { emoji: "🍕", text: "If you had to eat one food for a whole week, what's the vibe? Jollof? Pasta?" },
-            12: { emoji: "🎬", text: "We are halfway there! What's the last show or movie you actually binge-watched?" },
-            13: { emoji: "🌧️", text: "Lagos weather is acting up. Hope you're indoors and staying dry." },
-            14: { emoji: "🔥", text: "Two weeks to go! The anticipation is building." },
-            15: { emoji: "🎁", text: "If you had to pick a Christmas gift right now, what's the first thing that comes to mind?" },
-            16: { emoji: "📸", text: "Aesthetic check: Are you the type to take pictures everywhere we go?" },
-            17: { emoji: "🍔", text: "Serious question. Amala or Jollof? No diplomatic answers allowed." },
-            18: { emoji: "🎧", text: "Drop your favorite podcast or YouTuber right now. I need new content." },
-            19: { emoji: "🎉", text: "One week to Christmas. What's the holiday plan? Traveling or just chilling?" },
-            20: { emoji: "🍷", text: "Since December is about to be loud, are you a lounge person or a quiet dinner person?" },
-            21: { emoji: "☃️", text: "Almost there! Are you done with your Christmas shopping or are you a last-minute shopper?" },
-            22: { emoji: "🎄", text: "Just a few days left. The vibes are getting real." },
-            23: { emoji: "🔔", text: "Christmas Eve tomorrow! You better be ready to rest and eat well." },
-            24: { emoji: "🎅🏾", text: "MERRY CHRISTMAS! You've unlocked everything. Let's make that hangout happen. 😉" }
-        };
+      const customMessages = {
+    1: { emoji: "🎄", text: "Merry early Christmas! You missed this day, but I got you." },
+    2: { emoji: "🍫", text: "See? A software dev is way better than a box of chocolates." },
+    3: { emoji: "😎", text: "You owe me a date for this coding effort. No running!" },
 
+    4: { emoji:"🎁" , text: "What's something you've always wanted to receive but have never actually asked for?" },
+    5: { emoji:"🎶",   text: "What's one song that instantly puts you in a good mood, no matter what?" },
+    6: { emoji: "🍿", text: "What's your idea of a perfect day, from the moment you wake up till you go to bed?" },
+    7: { emoji: "☕", text: "What's one simple thing someone can do that would instantly make your day better?" },
+    8: { emoji: "✨", text: "What's something about yourself that you wish more people noticed?" },
+    9: { emoji: "🌍", text: "If you could travel anywhere in the world tomorrow, where would you go and why?" },
+    10: { emoji: "😂", text: "What's the funniest or most embarrassing thing that has happened to you recently?" },
+    11: { emoji: "🍕", text: "What's one meal you could eat every single day without getting tired of it?" },
+    12: { emoji: "🎬", text: "What's a movie or series you wish you could watch again for the first time?" },
+    13: { emoji: "💭", text: "What's one thing you've always wanted to try but haven't had the chance to?" },
+    14: { emoji: "❤️", text: "What's your biggest green flag in a person?" },
+    15: { emoji: "🌟", text: "What's one memory that you can never get tired of talking about?" },
+    16: { emoji: "📸", text: "If we had an entire day with no responsibilities, how would you want us to spend it?" },
+    17: { emoji: "🍔", text: "What's one unpopular opinion you have that you're willing to defend?" },
+    18: { emoji: "🎧", text: "What's a song that brings back a particular memory every time you hear it?" },
+    19: { emoji: "🎉", text: "What's something you're genuinely looking forward to in the coming year?" },
+    20: { emoji: "💌", text: "What's your favourite way to receive affection or feel appreciated?" },
+    21: { emoji: "☃️", text: "What's one thing on your bucket list that you really want to tick off?" },
+    22: { emoji: "🥰", text: "What's something that can make you smile even on your worst day?" },
+    23: { emoji: "🔔", text: "What's one thing you hope the next Christmas in your life looks like?" },
+    24: { emoji: "🎅🏾", text: "MERRY CHRISTMAS! You unlocked them all. Now, about that date... you have no excuse. 😉" }
+};
         // Get today's date to determine how many doors to unlock
         const today = new Date().getDate(); 
         // const today = 24; // UNCOMMENT THIS LINE TO TEST ALL DOORS OPEN
